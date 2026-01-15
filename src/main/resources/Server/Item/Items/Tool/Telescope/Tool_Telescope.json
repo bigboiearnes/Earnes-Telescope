@@ -1,0 +1,63 @@
+{
+  "UsePlayerAnimations": false,
+  "PlayerAnimationsId": {
+    "UseFirstPersonOverrides": false,
+    "Parent": "Daggers"
+  },
+  "Recipe": {
+    "Input": [
+      {
+        "ItemId": "Ingredient_Bar_Copper",
+        "Quantity": 3
+      },
+      {
+        "ItemId": "Rock_Gem_Emerald",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Tools"
+        ],
+        "RequiredTierLevel": 2
+      }
+    ]
+  },
+  "IconProperties": {
+    "Scale": 0.6,
+    "Rotation": [
+      135,
+      154,
+      203
+    ],
+    "Translation": [
+      15,
+      -15
+    ]
+  },
+  "Categories": [
+    "Items.Tools"
+  ],
+  "TranslationProperties": {
+    "Name": "Telescope",
+    "Description": "Can be used to see further away."
+  },
+  "MaxStack": 1,
+  "Tool": {},
+  "Model": "Items/Tools/Telescope/telescope.blockymodel",
+  "Texture": "Items/Tools/Telescope/telescope.png",
+  "Icon": "Icons/ItemsGenerated/Tools_Telescope.png",
+  "Interactions": {
+    "Primary": "UseTelescope",
+    "Secondary": {
+      "Interactions": [
+        {
+          "Type": "ResetServerCamera"
+        }
+      ]
+    }
+  }
+}

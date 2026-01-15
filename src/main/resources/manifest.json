@@ -1,14 +1,13 @@
 {
-    "Group": "Example",
-    "Name": "ExamplePlugin",
-    "Version": "0.0.2",
-    "Description": "An example plugin for HyTale!",
+    "Group": "Earnes",
+    "Name": "Telescope",
+    "Version": "1.0.0",
+    "Description": "A telescope for Hytale.",
     "Authors": [
         {
-            "Name": "It's you!"
+            "Name": "Earnes"
         }
     ],
-    "Website": "example.org",
     "ServerVersion": "*",
     "Dependencies": {
         
@@ -17,6 +16,6 @@
         
     },
     "DisabledByDefault": false,
-    "Main": "org.example.plugin.ExamplePlugin",
+    "Main": "dev.earnes.plugin.TelescopePlugin",
     "IncludesAssetPack": true
 }
