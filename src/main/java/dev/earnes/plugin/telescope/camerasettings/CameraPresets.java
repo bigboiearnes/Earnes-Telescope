@@ -9,28 +9,17 @@ public final class CameraPresets {
 
     }
 
-    public static ServerCameraSettings cameraZoom(PlayerRef playerRef) {
+    public static ServerCameraSettings cameraZoom(PlayerRef playerRef, float distance) {
         ServerCameraSettings cameraSettings = new ServerCameraSettings();
-        cameraSettings.distance = -10f;
+
+        cameraSettings.distance = -distance;
         cameraSettings.eyeOffset = true;
         cameraSettings.positionLerpSpeed = 0.2F;
-        cameraSettings.rotationLerpSpeed = 0.01F;
+        cameraSettings.rotationLerpSpeed = 0.1F;
         cameraSettings.isFirstPerson = false;
-        cameraSettings.movementMultiplier = new Vector3f(0f, 0f, 0f);
+        cameraSettings.movementMultiplier = new Vector3f(0f, 1f, 0f);
         cameraSettings.positionDistanceOffsetType =
                 PositionDistanceOffsetType.DistanceOffset;
-
-        //cameraSettings.rotationType = RotationType.Custom;
-
-        //com.hypixel.hytale.math.vector.Vector3f headRot = playerRef.getHeadRotation();
-
-        //cameraSettings.allowPitchControls = false;
-
-        //float yaw = headRot.y + (float) Math.PI;
-        //float pitch = headRot.x + (float) Math.PI;
-        //float roll = headRot.z;
-
-        //cameraSettings.rotation = new Direction(yaw, pitch, roll);
 
         return cameraSettings;
     }
@@ -48,5 +37,4 @@ public final class CameraPresets {
 
         return cameraSettings;
     }
-
 }

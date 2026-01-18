@@ -35,7 +35,7 @@ public class ServerCameraZoom extends AbstractTargetPlayerCommand {
         playerRef.getPacketHandler().writeNoCache(
                 new SetServerCamera(ClientCameraView.Custom,
                         true,
-                        CameraPresets.cameraZoom(playerRef)
+                        CameraPresets.cameraZoom(playerRef, 5.0f)
                 )
         );
 

@@ -13,6 +13,10 @@
       {
         "ItemId": "Rock_Gem_Emerald",
         "Quantity": 1
+      },
+      {
+        "ItemID": "Wood_Trunk",
+        "Quantity": 1
       }
     ],
     "BenchRequirement": [
@@ -21,8 +25,7 @@
         "Type": "Crafting",
         "Categories": [
           "Workbench_Tools"
-        ],
-        "RequiredTierLevel": 2
+        ]
       }
     ]
   },
@@ -41,23 +44,17 @@
   "Categories": [
     "Items.Tools"
   ],
-  "TranslationProperties": {
-    "Name": "Telescope",
-    "Description": "Can be used to see further away."
-  },
   "MaxStack": 1,
   "Tool": {},
   "Model": "Items/Tools/Telescope/telescope.blockymodel",
   "Texture": "Items/Tools/Telescope/telescope.png",
   "Icon": "Icons/ItemsGenerated/Tools_Telescope.png",
   "Interactions": {
-    "Primary": "UseTelescope",
-    "Secondary": {
-      "Interactions": [
-        {
-          "Type": "ResetServerCamera"
-        }
-      ]
-    }
+    "Primary": "Use_Telescope",
+    "Secondary": "Cancel_Zoom"
+  },
+  "TranslationProperties": {
+    "Name": "telescope.Tool_Telescope.name",
+    "Description": "telescope.Tool_Telescope.description"
   }
 }
