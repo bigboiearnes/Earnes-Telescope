@@ -31,6 +31,7 @@ public class ServerCameraZoom extends AbstractTargetPlayerCommand {
             @Nonnull World world,
             @Nonnull Store<EntityStore> store
     ) {
+        
 
         playerRef.getPacketHandler().writeNoCache(
                 new SetServerCamera(ClientCameraView.Custom,

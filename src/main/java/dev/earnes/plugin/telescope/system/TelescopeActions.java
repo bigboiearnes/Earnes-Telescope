@@ -1,0 +1,140 @@
+package dev.earnes.plugin.telescope.system;
+
+import com.hypixel.hytale.component.CommandBuffer;
+import com.hypixel.hytale.component.Ref;
+import com.hypixel.hytale.math.vector.Transform;
+import com.hypixel.hytale.math.vector.Vector3d;
+import com.hypixel.hytale.math.vector.Vector3i;
+import com.hypixel.hytale.protocol.ClientCameraView;
+import com.hypixel.hytale.protocol.packets.camera.SetServerCamera;
+import com.hypixel.hytale.server.core.entity.entities.Player;
+import com.hypixel.hytale.server.core.universe.PlayerRef;
+import com.hypixel.hytale.server.core.universe.world.World;
+import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
+import com.hypixel.hytale.server.core.util.TargetUtil;
+import dev.earnes.plugin.telescope.camerasettings.CameraPresets;
+import dev.earnes.plugin.telescope.state.TelescopeZoomState;
+import dev.earnes.plugin.telescope.ui.Clear_UI;
+import dev.earnes.plugin.telescope.ui.Telescope_UI;
+
+import javax.annotation.Nonnull;
+import java.util.UUID;
+
+public class TelescopeActions {
+
+    private TelescopeActions() {}
+
+    private static final float MAX_ZOOM_DISTANCE = 40.0f;
+
+
+    public static void Zoom(Player player, PlayerRef playerRef, float distance) {
+        // get the uuid
+        UUID playerId = playerRef.getUuid();
+
+        // determine the next camera distance
+        float nextDistance = TelescopeZoomState.get(playerId) == null
+                ? Math.min(distance, MAX_ZOOM_DISTANCE)
+                : Math.min(TelescopeZoomState.get(playerId) * 2.0f, MAX_ZOOM_DISTANCE);
+
+        // set the zoom state as the new distance
+        TelescopeZoomState.set(playerId, nextDistance);
+
+        // set the server camera
+        playerRef.getPacketHandler().writeNoCache(
+                new SetServerCamera(
+                        ClientCameraView.Custom,
+                        true,
+                        CameraPresets.cameraZoom(playerRef, nextDistance)
+                )
+        );
+
+        // set the ui overlay
+        player.getHudManager().setCustomHud(playerRef, new Telescope_UI(playerRef));
+    }
+
+    public static void updateZoom(
+            @Nonnull PlayerRef playerRef,
+            @Nonnull CommandBuffer<EntityStore> commandBuffer,
+            @Nonnull World world,
+            @Nonnull Ref<EntityStore> entityStoreRef
+            ) {
+        UUID playerId = playerRef.getUuid();
+
+        Float desired = TelescopeZoomState.get(playerId);
+        if (desired == null) return;
+
+        float safeDistance = calculateSafeDistance(
+                commandBuffer,
+                world,
+                entityStoreRef,
+                desired
+        );
+
+        playerRef.getPacketHandler().writeNoCache(
+                new SetServerCamera(
+                        ClientCameraView.Custom,
+                        true,
+                        CameraPresets.cameraZoom(playerRef, safeDistance)
+                )
+        );
+    }
+
+    public static void ResetZoom(PlayerRef playerRef, Player player) {
+        // get the uuid
+        UUID playerId = playerRef.getUuid();
+
+        // reset camera
+        playerRef.getPacketHandler().writeNoCache(
+                new SetServerCamera(
+                        ClientCameraView.FirstPerson,
+                        false,
+                        CameraPresets.defaultCamera()
+                )
+        );
+
+        // clear zoom state
+        TelescopeZoomState.clear(playerId);
+
+        // clear HUD
+        player.getHudManager().setCustomHud(playerRef, new Clear_UI(playerRef));
+    }
+
+    private static float calculateSafeDistance(
+            @Nonnull CommandBuffer<EntityStore> commandBuffer,
+            @Nonnull World world,
+            @Nonnull Ref<EntityStore> entityStoreRef,
+            float desiredDistance
+    ) {
+        Transform transform = TargetUtil.getLook(entityStoreRef, commandBuffer);
+        Vector3d position = transform.getPosition();
+        Vector3d direction = transform.getDirection();
+
+        float maxDistance = desiredDistance;
+
+        Vector3i hitBlock = TargetUtil.getTargetBlock(
+                world,
+                (blockId, fluidId) -> blockId != 0,
+                position.x, position.y, position.z,
+                direction.x, direction.y, direction.z,
+                (double) maxDistance
+        );
+
+        if (hitBlock == null) {
+            return maxDistance;
+        }
+
+        double dx = hitBlock.x + 0.5d - position.x;
+        double dy = hitBlock.y + 0.5d - position.y;
+        double dz = hitBlock.z + 0.5d - position.z;
+
+        float distanceToBlock = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+        final float MIN_DISTANCE = 1.0f;
+        float baseClearance = 3.0f;
+        float extra = 0.05f * desiredDistance;
+        float clearance = Math.min(4.0f, baseClearance + extra);
+        float safeDistance = distanceToBlock - clearance;
+
+        return Math.clamp(safeDistance, MIN_DISTANCE, maxDistance);
+
+    }
+}

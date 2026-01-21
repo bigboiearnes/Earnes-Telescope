@@ -1,8 +1,7 @@
 {
-  "UsePlayerAnimations": false,
+  "UsePlayerAnimations": true,
   "PlayerAnimationsId": {
-    "UseFirstPersonOverrides": false,
-    "Parent": "Daggers"
+    "UseFirstPersonOverrides": true
   },
   "Recipe": {
     "Input": [
@@ -48,7 +47,7 @@
   "Tool": {},
   "Model": "Items/Tools/Telescope/telescope.blockymodel",
   "Texture": "Items/Tools/Telescope/telescope.png",
-  "Icon": "Icons/ItemsGenerated/Tools_Telescope.png",
+  "Icon": "Icons/ItemsGenerated/Tool_Telescope.png",
   "Interactions": {
     "Primary": "Use_Telescope",
     "Secondary": "Cancel_Zoom"
@@ -56,5 +55,6 @@
   "TranslationProperties": {
     "Name": "telescope.Tool_Telescope.name",
     "Description": "telescope.Tool_Telescope.description"
-  }
+  },
+  "Scale": 1
 }

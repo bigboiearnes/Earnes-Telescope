@@ -1,5 +1,15 @@
 {
   "Type": "CameraZoom",
   "Failed": "Cancel_Zoom",
-  "Distance": 5
+  "Distance": 5,
+  "Next": {
+    "Type": "Replace",
+    "Var": "Telescope",
+    "DefaultOk": true
+  },
+  "Effects": {
+    "ItemPlayerAnimationsId": "Telescope",
+    "ItemAnimationId": "Use_Telescope",
+    "WaitForAnimationToFinish": false
+  }
 }

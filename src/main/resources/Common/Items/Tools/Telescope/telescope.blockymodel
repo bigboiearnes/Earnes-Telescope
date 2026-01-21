@@ -4,7 +4,7 @@
       "id": "1",
       "name": "R-Attachment",
       "position": {"x": 0, "y": 0, "z": 0},
-      "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
+      "orientation": {"x": 0, "y": -1, "z": 0, "w": 0},
       "shape": {
         "type": "none",
         "offset": {"x": 0, "y": 0, "z": 0},
@@ -22,7 +22,7 @@
         {
           "id": "2",
           "name": "Viewport",
-          "position": {"x": 0, "y": 13, "z": 0},
+          "position": {"x": 0, "y": 31, "z": 0},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "none",
@@ -41,7 +41,7 @@
             {
               "id": "3",
               "name": "Rim",
-              "position": {"x": 0, "y": 36, "z": 0},
+              "position": {"x": 0, "y": 13, "z": 0},
               "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
               "shape": {
                 "type": "box",
@@ -252,7 +252,7 @@
         {
           "id": "7",
           "name": "Handle",
-          "position": {"x": 0, "y": 8, "z": 0},
+          "position": {"x": 0, "y": 3, "z": 0},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",
@@ -409,7 +409,7 @@
         {
           "id": "10",
           "name": "Centre",
-          "position": {"x": 0, "y": 0, "z": 0},
+          "position": {"x": 0, "y": -5, "z": 0},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",
@@ -514,7 +514,7 @@
         {
           "id": "12",
           "name": "Eyepiece",
-          "position": {"x": 0, "y": 0, "z": 0},
+          "position": {"x": 0, "y": -5, "z": 0},
           "orientation": {"x": 0, "y": 0, "z": 0, "w": 1},
           "shape": {
             "type": "box",

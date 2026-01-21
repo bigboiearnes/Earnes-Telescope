@@ -16,6 +16,7 @@ import com.hypixel.hytale.server.core.universe.PlayerRef;
 import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import dev.earnes.plugin.telescope.camerasettings.CameraPresets;
 import dev.earnes.plugin.telescope.state.TelescopeZoomState;
+import dev.earnes.plugin.telescope.system.TelescopeActions;
 import dev.earnes.plugin.telescope.ui.Telescope_UI;
 
 import javax.annotation.Nonnull;
@@ -31,7 +32,6 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
     protected String effectId;
     protected int effectIndex = Integer.MIN_VALUE;
     protected float distance = 0.0f;
-    private static final float MAX_ZOOM_DISTANCE = 40.0f;
 
     @Override
     protected void firstRun(
@@ -57,23 +57,7 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        player.getHudManager().setCustomHud(playerRef, new Telescope_UI(playerRef));
-
-        UUID playerId = playerRef.getUuid();
-
-        float nextDistance = TelescopeZoomState.get(playerId) == null
-                ? this.distance
-                : Math.min(TelescopeZoomState.get(playerId) * 2.0f, MAX_ZOOM_DISTANCE);
-
-        TelescopeZoomState.set(playerId, nextDistance);
-
-        playerRef.getPacketHandler().writeNoCache(
-                new SetServerCamera(
-                        ClientCameraView.Custom,
-                        true,
-                        CameraPresets.cameraZoom(playerRef, nextDistance)
-                )
-        );
+        TelescopeActions.Zoom(player, playerRef, distance);
     }
 
 
