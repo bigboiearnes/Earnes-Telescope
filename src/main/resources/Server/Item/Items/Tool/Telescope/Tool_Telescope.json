@@ -3,6 +3,14 @@
   "PlayerAnimationsId": {
     "UseFirstPersonOverrides": true
   },
+  "InteractionConfig": {
+    "Priorities": {
+      "Primary": {
+        "MainHand": 1,
+        "OffHand": -1
+      }
+    }
+  },
   "Recipe": {
     "Input": [
       {
@@ -49,12 +57,15 @@
   "Texture": "Items/Tools/Telescope/telescope.png",
   "Icon": "Icons/ItemsGenerated/Tool_Telescope.png",
   "Interactions": {
-    "Primary": "Use_Telescope",
-    "Secondary": "Cancel_Zoom"
+    "Secondary": "Cancel_Zoom",
+    "Primary": "Use_Telescope"
   },
   "TranslationProperties": {
     "Name": "telescope.Tool_Telescope.name",
     "Description": "telescope.Tool_Telescope.description"
   },
-  "Scale": 1
+  "Scale": 1,
+  "Utility": {
+    "Usable": true
+  }
 }

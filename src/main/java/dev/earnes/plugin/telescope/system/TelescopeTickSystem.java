@@ -66,8 +66,12 @@ public class TelescopeTickSystem extends EntityTickingSystem<EntityStore> {
     }
 
     private boolean isEquipped(Player player) {
-        ItemStack item = player.getInventory().getItemInHand();
-        return item != null && "Tool_Telescope".equals(item.getItemId());
+        ItemStack itemHotbar = player.getInventory().getItemInHand();
+        ItemStack itemSecond = player.getInventory().getUtilityItem();
+        return (
+                (itemHotbar != null && "Tool_Telescope".equals(itemHotbar.getItemId()))
+                || (itemSecond != null && "Tool_Telescope".equals(itemSecond.getItemId()))
+        );
     }
 
     @Override
