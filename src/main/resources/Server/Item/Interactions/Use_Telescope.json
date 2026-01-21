@@ -1,6 +1,5 @@
 {
   "Type": "CameraZoom",
-  "Distance": 5,
   "Effects": {
     "ItemPlayerAnimationsId": "Telescope",
     "ItemAnimationId": "Use_Telescope",
@@ -10,5 +9,7 @@
     },
     "LocalSoundEventId": "Telescope",
     "WorldSoundEventId": "Telescope"
-  }
+  },
+  "Max Distance": 40,
+  "Step Multiplier": 2
 }

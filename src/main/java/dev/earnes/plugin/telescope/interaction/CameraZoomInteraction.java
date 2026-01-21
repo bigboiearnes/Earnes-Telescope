@@ -23,7 +23,9 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
     @Nullable
     protected String effectId;
     protected int effectIndex = Integer.MIN_VALUE;
-    protected float distance = 0.0f;
+    protected float distance = 5.0f;
+    protected float maxDistance = 40.0f;
+    protected float stepMultiplier = 2.0f;
 
     @Override
     protected void firstRun(
@@ -49,7 +51,7 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        TelescopeActions.Zoom(player, playerRef, distance);
+        TelescopeActions.Zoom(player, playerRef, distance, maxDistance, stepMultiplier);
     }
 
 
@@ -57,6 +59,8 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
     public String toString() {
         return "CameraZoomInteraction{effectId='" + this.effectId + "', effectIndex=" + this.effectIndex + "}";
     }
+
+
 
     static {
         CODEC =
@@ -70,6 +74,14 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
                             (interaction, value) -> interaction.distance = value.floatValue(),
                             interaction -> (double) interaction.distance
                     )
+                    .add()
+                    .append(new KeyedCodec<>("MaxDistance", Codec.DOUBLE),
+                            (interaction, value) -> interaction.maxDistance = value.floatValue(),
+                            interaction -> (double) interaction.maxDistance)
+                    .add()
+                    .append(new KeyedCodec<>("StepMultiplier", Codec.DOUBLE),
+                            (interaction, value) -> interaction.stepMultiplier = value.floatValue(),
+                            interaction -> (double) interaction.stepMultiplier)
                     .add()
                     .documentation("Applies a zoomed server camera with variable distance when used.")
                     .build();

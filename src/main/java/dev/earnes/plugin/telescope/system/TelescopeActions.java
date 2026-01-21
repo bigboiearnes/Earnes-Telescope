@@ -25,17 +25,14 @@ public class TelescopeActions {
 
     private TelescopeActions() {}
 
-    private static final float MAX_ZOOM_DISTANCE = 40.0f;
-
-
-    public static void Zoom(Player player, PlayerRef playerRef, float distance) {
+    public static void Zoom(Player player, PlayerRef playerRef, float distance, float maxDistance, float stepMultiplier) {
         // get the uuid
         UUID playerId = playerRef.getUuid();
 
         // determine the next camera distance
-        float nextDistance = (TelescopeZoomState.get(playerId) == null || TelescopeZoomState.get(playerId) == MAX_ZOOM_DISTANCE)
-                ? Math.min(distance, MAX_ZOOM_DISTANCE)
-                : Math.min(TelescopeZoomState.get(playerId) * 2.0f, MAX_ZOOM_DISTANCE);
+        float nextDistance = (TelescopeZoomState.get(playerId) == null || TelescopeZoomState.get(playerId) == maxDistance)
+                ? Math.min(distance, maxDistance)
+                : Math.min(TelescopeZoomState.get(playerId) * stepMultiplier, maxDistance);
 
 
 
