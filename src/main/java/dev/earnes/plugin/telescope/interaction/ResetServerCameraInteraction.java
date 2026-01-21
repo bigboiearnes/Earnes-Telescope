@@ -41,7 +41,7 @@ public class ResetServerCameraInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        Player player = (Player)commandBuffer.getComponent(ref, Player.getComponentType());
+        Player player = commandBuffer.getComponent(ref, Player.getComponentType());
         if (player == null) {
             return;
         }

@@ -20,6 +20,7 @@ import java.util.UUID;
 
 public class TelescopeTickSystem extends EntityTickingSystem<EntityStore> {
 
+    @SuppressWarnings("deprecation")
     @Nonnull
     private final Query<EntityStore> query = AllLegacyEntityTypesQuery.INSTANCE;
 
@@ -53,7 +54,7 @@ public class TelescopeTickSystem extends EntityTickingSystem<EntityStore> {
             }
 
             Ref<EntityStore> entityRef = archetypeChunk.getReferenceTo(index);
-            World world = ((EntityStore) commandBuffer.getExternalData()).getWorld();
+            World world = (commandBuffer.getExternalData()).getWorld();
 
             TelescopeActions.updateZoom(
                     playerRef,

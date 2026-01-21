@@ -1,5 +1,6 @@
 package dev.earnes.plugin.telescope.system;
 
+import com.buuz135.mhud.MultipleHUD;
 import com.hypixel.hytale.component.CommandBuffer;
 import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.math.vector.Transform;
@@ -32,9 +33,11 @@ public class TelescopeActions {
         UUID playerId = playerRef.getUuid();
 
         // determine the next camera distance
-        float nextDistance = TelescopeZoomState.get(playerId) == null
+        float nextDistance = (TelescopeZoomState.get(playerId) == null || TelescopeZoomState.get(playerId) == MAX_ZOOM_DISTANCE)
                 ? Math.min(distance, MAX_ZOOM_DISTANCE)
                 : Math.min(TelescopeZoomState.get(playerId) * 2.0f, MAX_ZOOM_DISTANCE);
+
+
 
         // set the zoom state as the new distance
         TelescopeZoomState.set(playerId, nextDistance);
@@ -49,7 +52,7 @@ public class TelescopeActions {
         );
 
         // set the ui overlay
-        player.getHudManager().setCustomHud(playerRef, new Telescope_UI(playerRef));
+        MultipleHUD.getInstance().setCustomHud(player, playerRef, "Telescope_Zoom", new Telescope_UI(playerRef));
     }
 
     public static void updateZoom(
@@ -96,27 +99,28 @@ public class TelescopeActions {
         TelescopeZoomState.clear(playerId);
 
         // clear HUD
-        player.getHudManager().setCustomHud(playerRef, new Clear_UI(playerRef));
+        MultipleHUD.getInstance().setCustomHud(player, playerRef, "Telescope_Zoom", new Clear_UI(playerRef));
+
+
+
     }
 
     private static float calculateSafeDistance(
             @Nonnull CommandBuffer<EntityStore> commandBuffer,
             @Nonnull World world,
             @Nonnull Ref<EntityStore> entityStoreRef,
-            float desiredDistance
+            float maxDistance
     ) {
         Transform transform = TargetUtil.getLook(entityStoreRef, commandBuffer);
         Vector3d position = transform.getPosition();
         Vector3d direction = transform.getDirection();
 
-        float maxDistance = desiredDistance;
-
         Vector3i hitBlock = TargetUtil.getTargetBlock(
                 world,
-                (blockId, fluidId) -> blockId != 0,
+                (blockId, _) -> blockId != 0,
                 position.x, position.y, position.z,
                 direction.x, direction.y, direction.z,
-                (double) maxDistance
+                maxDistance
         );
 
         if (hitBlock == null) {
@@ -130,7 +134,7 @@ public class TelescopeActions {
         float distanceToBlock = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
         final float MIN_DISTANCE = 1.0f;
         float baseClearance = 3.0f;
-        float extra = 0.05f * desiredDistance;
+        float extra = 0.05f * maxDistance;
         float clearance = Math.min(4.0f, baseClearance + extra);
         float safeDistance = distanceToBlock - clearance;
 
