@@ -26,6 +26,7 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
     protected float distance = 5.0f;
     protected float maxDistance = 40.0f;
     protected float stepMultiplier = 2.0f;
+    protected boolean hudOverlay = true;
 
     @Override
     protected void firstRun(
@@ -51,7 +52,7 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
             return;
         }
 
-        TelescopeActions.Zoom(player, playerRef, distance, maxDistance, stepMultiplier);
+        TelescopeActions.Zoom(player, playerRef, distance, maxDistance, stepMultiplier, hudOverlay);
     }
 
 
@@ -82,6 +83,10 @@ public class CameraZoomInteraction extends SimpleInstantInteraction {
                     .append(new KeyedCodec<>("StepMultiplier", Codec.DOUBLE),
                             (interaction, value) -> interaction.stepMultiplier = value.floatValue(),
                             interaction -> (double) interaction.stepMultiplier)
+                    .add()
+                    .append(new KeyedCodec<>("HudOverlay", Codec.BOOLEAN),
+                            (interaction, value) -> interaction.hudOverlay = value,
+                            interaction -> interaction.hudOverlay)
                     .add()
                     .documentation("Applies a zoomed server camera with variable distance when used.")
                     .build();

@@ -25,7 +25,7 @@ public class TelescopeActions {
 
     private TelescopeActions() {}
 
-    public static void Zoom(Player player, PlayerRef playerRef, float distance, float maxDistance, float stepMultiplier) {
+    public static void Zoom(Player player, PlayerRef playerRef, float distance, float maxDistance, float stepMultiplier, boolean hudOverlay) {
         // get the uuid
         UUID playerId = playerRef.getUuid();
 
@@ -33,8 +33,6 @@ public class TelescopeActions {
         float nextDistance = (TelescopeZoomState.get(playerId) == null || TelescopeZoomState.get(playerId) == maxDistance)
                 ? Math.min(distance, maxDistance)
                 : Math.min(TelescopeZoomState.get(playerId) * stepMultiplier, maxDistance);
-
-
 
         // set the zoom state as the new distance
         TelescopeZoomState.set(playerId, nextDistance);
@@ -49,7 +47,9 @@ public class TelescopeActions {
         );
 
         // set the ui overlay
-        MultipleHUD.getInstance().setCustomHud(player, playerRef, "Telescope_Zoom", new Telescope_UI(playerRef));
+        if (hudOverlay) {
+            MultipleHUD.getInstance().setCustomHud(player, playerRef, "Telescope_Zoom", new Telescope_UI(playerRef));
+        }
     }
 
     public static void updateZoom(
