@@ -20,10 +20,6 @@
       {
         "ItemId": "Rock_Gem_Emerald",
         "Quantity": 1
-      },
-      {
-        "ItemID": "Wood_Trunk",
-        "Quantity": 1
       }
     ],
     "BenchRequirement": [
