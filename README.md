@@ -1,10 +1,14 @@
 # Earnes' Telescope
 
-A simple telescope mod for Hytale.
+A simple telescope/spyglass zoom mod for Hytale.
+
+.jar available at https://www.curseforge.com/hytale/mods/earnes-telescope
 
 # Features
 Adds a functional telescope
-Right click to zoom, left click to put away.
 
-# Known Issues
-Clips through walls - issue with how I have to implement a "zoom" via a server camera. Maybe someone smarter than me could figure it out :P
+Left click to zoom, right click to put away.
+
+Utility slot functionality (off-hand)
+
+Asset Editor interactions for custom telescopes
